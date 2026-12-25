@@ -1,5 +1,5 @@
 # Active-Directory-Cybersecurity-Lab
-Azure Active Directory security lab with Windows event logging, Splunk investigations, and Kali network testing.
+Windows Active Directory lab hosted in Azure with Windows event logging, Splunk investigations, and Kali network testing.
 # Active Directory Security Lab
 
 I built this lab in Azure to practice collecting Windows logs and investigating them in Splunk. By the end, I had a Windows client sending events to Splunk, two saved searches showing login activity, and a Kali VM that could test connectivity to the client.
@@ -15,7 +15,7 @@ I installed Sysmon and the Splunk Universal Forwarder on WIN-CLIENT01. I configu
 ![Windows and Sysmon log sources arriving in Splunk](<Lab-screenshot 3.jpg>)
 ## Investigating logins
 
-I used Windows Security events to look at both sides of an RDP login. Event **4625** showed failed attempts; event **4624** with **LogonType 10** showed successful Remote Desktop sessions. I saved a Splunk report for each, grouped by username and source IP.
+I used Windows Security events to look at failed sign ins and successful RDP sessions. Event **4625** showed failed attempts; event **4624** with **LogonType 10** showed successful Remote Desktop sessions. I saved a Splunk report for each, grouped by username and source IP.
 
 During this test, the failed-login report showed attempts for `labuser` and `clientadmin2` from AD-DC01. The successful login report showed two RDP logins for `clientadmin2` from the same machine. These were my own lab sign in attempts.
 ![Failed login counts in Splunk](lab-screenshot.jpg)
